@@ -8,6 +8,8 @@
 
   var form = document.getElementById('contact-form');
   if (!form) return;
+  // Formulario fuera de servicio temporalmente: no se carga la verificación ni se envía
+  if (document.getElementById('contact-form').hasAttribute('data-fuera-de-servicio')) return;
   var status = document.getElementById('form-status');
   var button = form.querySelector('button[type="submit"]');
   var api = form.getAttribute('data-api') || '';

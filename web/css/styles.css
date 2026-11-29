@@ -98,3 +98,11 @@ p{margin:0}
 .foot__kh{font-weight:600;text-decoration:none}
 .foot__kh:hover{color:#fff}
 .foot .row{gap:20px}
+
+/* Formulario fuera de servicio temporalmente */
+.form__aviso{margin:0;padding:18px 20px;background:#00364C;color:#FFFFFF;font-size:16px;line-height:1.6}
+.form__aviso a{color:#FFFFFF;font-weight:700}
+.form__campos{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:20px}
+.form__campos[disabled]>*{opacity:.45}
+.form__campos[disabled] *{cursor:not-allowed}
+.form[data-fuera-de-servicio] .captcha{display:none}
