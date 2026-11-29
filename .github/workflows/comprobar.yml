@@ -1,0 +1,13 @@
+name: Comprobar dominio
+on:
+  push:
+    paths: ['.github/workflows/comprobar.yml']
+jobs:
+  ver:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          dig +short originalcostarica.com www.originalcostarica.com
+          for u in https://originalcostarica.com/ https://www.originalcostarica.com/; do
+            echo "== $u"; curl -s -o /tmp/p -w "%{http_code} -> %{redirect_url} server=%header{server}\n" "$u"; grep -c 'form__aviso' /tmp/p || true
+          done
